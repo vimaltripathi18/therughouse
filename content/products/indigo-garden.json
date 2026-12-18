@@ -1,0 +1,181 @@
+{
+  "slug": "indigo-garden",
+  "name": "Indigo Garden",
+  "collection": "rectangle-rugs",
+  "description": "A indigo, ochre design with a distinctive pattern. Explore the views and available size options.",
+  "images": [
+    {
+      "src": "/uploads/indigo-garden-1.jpeg",
+      "alt": "Indigo Garden, view 1",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/indigo-garden-2.jpeg",
+      "alt": "Indigo Garden, view 2",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/indigo-garden-3.jpeg",
+      "alt": "Indigo Garden, view 3",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/indigo-garden-4.jpeg",
+      "alt": "Indigo Garden, view 4",
+      "isVisualisation": true
+    }
+  ],
+  "sizes": [
+    {
+      "id": "rectangle-2x2",
+      "widthCm": 61,
+      "heightCm": 61,
+      "shape": "rectangle",
+      "label": "2′ × 2′",
+      "draftIndia": 162,
+      "draftInternational": 324
+    },
+    {
+      "id": "rectangle-3x5",
+      "widthCm": 91,
+      "heightCm": 152,
+      "shape": "rectangle",
+      "label": "3′ × 5′",
+      "draftIndia": 333,
+      "draftInternational": 666
+    },
+    {
+      "id": "rectangle-4x6",
+      "widthCm": 122,
+      "heightCm": 183,
+      "shape": "rectangle",
+      "label": "4′ × 6′",
+      "draftIndia": 473,
+      "draftInternational": 946
+    },
+    {
+      "id": "rectangle-4x7",
+      "widthCm": 122,
+      "heightCm": 213,
+      "shape": "rectangle",
+      "label": "4′ × 7′",
+      "draftIndia": 485,
+      "draftInternational": 971
+    },
+    {
+      "id": "rectangle-5x7",
+      "widthCm": 152,
+      "heightCm": 213,
+      "shape": "rectangle",
+      "label": "5′ × 7′",
+      "draftIndia": 644,
+      "draftInternational": 1288
+    },
+    {
+      "id": "rectangle-5x8",
+      "widthCm": 152,
+      "heightCm": 244,
+      "shape": "rectangle",
+      "label": "5′ × 8′",
+      "draftIndia": 722,
+      "draftInternational": 1444
+    },
+    {
+      "id": "rectangle-6x9",
+      "widthCm": 183,
+      "heightCm": 274,
+      "shape": "rectangle",
+      "label": "6′ × 9′",
+      "draftIndia": 940,
+      "draftInternational": 1880
+    },
+    {
+      "id": "rectangle-7x9",
+      "widthCm": 213,
+      "heightCm": 274,
+      "shape": "rectangle",
+      "label": "7′ × 9′",
+      "draftIndia": 1080,
+      "draftInternational": 2160
+    },
+    {
+      "id": "rectangle-7x10",
+      "widthCm": 213,
+      "heightCm": 305,
+      "shape": "rectangle",
+      "label": "7′ × 10′",
+      "draftIndia": 1188,
+      "draftInternational": 2377
+    },
+    {
+      "id": "rectangle-8x10",
+      "widthCm": 244,
+      "heightCm": 305,
+      "shape": "rectangle",
+      "label": "8′ × 10′",
+      "draftIndia": 1444,
+      "draftInternational": 2888
+    },
+    {
+      "id": "rectangle-8x12",
+      "widthCm": 244,
+      "heightCm": 366,
+      "shape": "rectangle",
+      "label": "8′ × 12′",
+      "draftIndia": 1243,
+      "draftInternational": 3486
+    },
+    {
+      "id": "rectangle-9x12",
+      "widthCm": 274,
+      "heightCm": 366,
+      "shape": "rectangle",
+      "label": "9′ × 12′",
+      "draftIndia": 1380,
+      "draftInternational": 3760
+    },
+    {
+      "id": "rectangle-10x12",
+      "widthCm": 305,
+      "heightCm": 366,
+      "shape": "rectangle",
+      "label": "10′ × 12′",
+      "draftIndia": 2116,
+      "draftInternational": 4233
+    },
+    {
+      "id": "rectangle-10x14",
+      "widthCm": 305,
+      "heightCm": 427,
+      "shape": "rectangle",
+      "label": "10′ × 14′",
+      "draftIndia": 2300,
+      "draftInternational": 4600
+    },
+    {
+      "id": "rectangle-12x15",
+      "widthCm": 366,
+      "heightCm": 457,
+      "shape": "rectangle",
+      "label": "12′ × 15′",
+      "draftIndia": 2600,
+      "draftInternational": 5200
+    },
+    {
+      "id": "rectangle-15x18",
+      "widthCm": 457,
+      "heightCm": 549,
+      "shape": "rectangle",
+      "label": "15′ × 18′",
+      "draftIndia": 3100,
+      "draftInternational": 6200
+    }
+  ],
+  "colours": [
+    "Indigo",
+    "ochre"
+  ],
+  "availability": "on-request",
+  "featured": false,
+  "sortOrder": 6
+}

@@ -1,0 +1,140 @@
+{
+  "slug": "sage-contour",
+  "name": "Sage Contour",
+  "collection": "round-rugs",
+  "description": "A sage green design with a distinctive pattern. Explore the views and available size options.",
+  "images": [
+    {
+      "src": "/uploads/sage-contour-1.jpeg",
+      "alt": "Sage Contour, view 1",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/sage-contour-2.jpeg",
+      "alt": "Sage Contour, view 2",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/sage-contour-3.jpeg",
+      "alt": "Sage Contour, view 3",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/sage-contour-4.jpeg",
+      "alt": "Sage Contour, view 4",
+      "isVisualisation": true
+    },
+    {
+      "src": "/uploads/sage-contour-5.jpeg",
+      "alt": "Sage Contour, view 5",
+      "isVisualisation": true
+    }
+  ],
+  "sizes": [
+    {
+      "id": "round-2x2",
+      "widthCm": 61,
+      "heightCm": 61,
+      "shape": "round",
+      "label": "2′ × 2′",
+      "draftIndia": 162,
+      "draftInternational": 324
+    },
+    {
+      "id": "round-3x3",
+      "widthCm": 91,
+      "heightCm": 91,
+      "shape": "round",
+      "label": "3′ × 3′",
+      "draftIndia": 314,
+      "draftInternational": 729
+    },
+    {
+      "id": "round-4x4",
+      "widthCm": 122,
+      "heightCm": 122,
+      "shape": "round",
+      "label": "4′ × 4′",
+      "draftIndia": 643,
+      "draftInternational": 1296
+    },
+    {
+      "id": "round-5x5",
+      "widthCm": 152,
+      "heightCm": 152,
+      "shape": "round",
+      "label": "5′ × 5′",
+      "draftIndia": 917,
+      "draftInternational": 1825
+    },
+    {
+      "id": "round-6x6",
+      "widthCm": 183,
+      "heightCm": 183,
+      "shape": "round",
+      "label": "6′ × 6′",
+      "draftIndia": 1270,
+      "draftInternational": 2550
+    },
+    {
+      "id": "round-7x7",
+      "widthCm": 213,
+      "heightCm": 213,
+      "shape": "round",
+      "label": "7′ × 7′",
+      "draftIndia": 1860,
+      "draftInternational": 3620
+    },
+    {
+      "id": "round-8x8",
+      "widthCm": 244,
+      "heightCm": 244,
+      "shape": "round",
+      "label": "8′ × 8′",
+      "draftIndia": 2200,
+      "draftInternational": 4400
+    },
+    {
+      "id": "round-9x9",
+      "widthCm": 274,
+      "heightCm": 274,
+      "shape": "round",
+      "label": "9′ × 9′",
+      "draftIndia": 2700,
+      "draftInternational": 5400
+    },
+    {
+      "id": "round-10x10",
+      "widthCm": 305,
+      "heightCm": 305,
+      "shape": "round",
+      "label": "10′ × 10′",
+      "draftIndia": 3200,
+      "draftInternational": 6400
+    },
+    {
+      "id": "round-11x11",
+      "widthCm": 335,
+      "heightCm": 335,
+      "shape": "round",
+      "label": "11′ × 11′",
+      "draftIndia": 3600,
+      "draftInternational": 7200
+    },
+    {
+      "id": "round-12x12",
+      "widthCm": 366,
+      "heightCm": 366,
+      "shape": "round",
+      "label": "12′ × 12′",
+      "draftIndia": 4200,
+      "draftInternational": 8400
+    }
+  ],
+  "colours": [
+    "Sage green"
+  ],
+  "availability": "on-request",
+  "featured": true,
+  "sortOrder": 1
+}

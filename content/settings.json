@@ -1,0 +1,14 @@
+{
+  "announcement": "Explore the rug collection",
+  "whatsappNumber": "YOUR_WHATSAPP_NUMBER",
+  "siteUrl": "",
+  "heroProduct": "sage-contour",
+  "story": "The Rug House brings expressive patterns and distinctive textures to living spaces. Explore the collection by shape and find a size for your room.",
+  "craftText": "A glimpse inside the workshop, where a maker works on a rug.",
+  "craftVideo": "/uploads/workshop.mp4",
+  "craftVideos": [
+    { "src": "/uploads/workshop.mp4" },
+    { "src": "/uploads/workshop-2.mp4" },
+    { "src": "/uploads/workshop-3.mp4" }
+  ]
+}
