@@ -74,6 +74,7 @@ h3 { font-weight: 500; }
 .section-heading .eyebrow, .inner-page > .eyebrow, .story-section .eyebrow, .craft-section .eyebrow, .product-details .eyebrow { margin-bottom: 12px; }
 .under-link { font-size: 15px; font-weight: 570; border-bottom: 1px solid currentColor; padding-bottom: 4px; white-space: nowrap; }
 .collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.collection-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .collection-tile .picture { aspect-ratio: 1.75; height: auto; background: var(--sand); }
 .collection-tile img, .card-image img { transition: transform .35s ease; }
 .collection-tile:hover img, .product-card:hover img { transform: scale(1.025); }
@@ -155,6 +156,13 @@ input, select, textarea { color: var(--ink); background: var(--paper); border: 1
 .select-wrap select { width: 100%; appearance: none; padding-right: 38px; }
 .select-wrap svg { position: absolute; right: 12px; top: 13px; pointer-events: none; }
 .quantity-input { width: 84px; }
+.product-quantity { display: inline-flex; gap: 0; }
+.product-quantity button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); }
+.product-quantity output { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+.price-breakdown { margin-top: 18px; padding: 14px 0; border-block: 1px solid var(--line); }
+.price-breakdown p { font-size: 14px; color: #625649; }
+.price-breakdown > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.price-breakdown strong { font-size: 22px; font-variant-numeric: tabular-nums; }
 .add-button { width: 100%; margin-top: 14px; }
 .room-diagram { margin-top: 24px; border-block: 1px solid var(--line); padding: 16px 0; }
 .diagram-heading { display: flex; align-items: center; justify-content: space-between; }
@@ -183,7 +191,9 @@ input, select, textarea { color: var(--ink); background: var(--paper); border: 1
 .cart-line-details h3 { font-family: var(--display); font-size: 24px; }
 .cart-line-details select { max-width: 100%; }
 .quantity { gap: 10px; }
-.quantity button { border: 1px solid var(--line); width: 28px; height: 28px; display: grid; place-items: center; }
+.quantity button { border: 0; background: transparent; color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; }
+.quantity.product-quantity button { width: 40px; height: 40px; }
+.quantity button:not(:disabled):hover { background: #e0d6c6; }
 .remove { display: inline-flex; gap: 5px; align-items: center; justify-self: start; }
 .subtotal { justify-content: space-between; padding: 18px 0 6px; }
 .cart-contents > .muted { font-size: 13px; }
@@ -199,6 +209,26 @@ input, select, textarea { color: var(--ink); background: var(--paper); border: 1
 .policy-body ul { list-style: disc; }
 .policy-body ol { list-style: decimal; }
 .policy-body a { text-decoration: underline; }
+.about-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+.about-hero .eyebrow, .contact-page > .eyebrow { margin-bottom: 12px; }
+.about-hero h1 { font-size: clamp(42px, 5vw, 80px); }
+.about-hero > .picture { aspect-ratio: 1.15; height: auto; }
+.about-tagline { font-family: var(--display); font-size: clamp(23px, 2.4vw, 36px); line-height: 1.2; margin: 16px 0 22px; }
+.about-intro .policy-body, .about-intro > div { max-width: 830px; }
+.about-intro .policy-body { font-size: clamp(17px, 1.5vw, 22px); }
+.about-highlights { background: #dcd2c1; max-width: none; }
+.about-highlights h2 { max-width: 750px; margin: 10px 0 24px; }
+.highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.highlight-grid > div { border-top: 1px solid var(--taupe); padding-top: 14px; }
+.highlight-grid h3 { font-family: var(--display); font-size: 26px; margin-bottom: 6px; }
+.highlight-grid p { color: #51443a; line-height: 1.5; }
+.contact-page > h1 { font-size: clamp(50px, 7vw, 100px); }
+.contact-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 7%; margin-top: 34px; }
+.contact-layout h2 { font-size: clamp(30px, 3vw, 44px); margin: 20px 0 10px; }
+.contact-details { background: var(--paper); padding: 24px; align-self: start; border: 1px solid var(--line); }
+.contact-details h2 { margin-top: 0; }
+.contact-details p { margin-top: 18px; font-size: 13px; color: #625649; }
+.contact-value { display: block; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; margin: 5px 0 12px; }
 .checkout-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 8%; }
 .checkout-layout h2, .prepared-message h2 { font-size: 36px; margin-bottom: 18px; }
 .checkout-form { display: grid; gap: 14px; }
@@ -234,6 +264,9 @@ input, select, textarea { color: var(--ink); background: var(--paper); border: 1
   .section { padding: 42px 5%; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 20px; }
   .collection-grid { gap: 14px; }
+  .collection-grid:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-hero, .contact-layout { grid-template-columns: 1fr; gap: 22px; }
+  .highlight-grid { grid-template-columns: 1fr; }
   .collection-tile .picture { aspect-ratio: 4/5; }
   .collection-title { padding: 8px 0; gap: 4px; }
   .collection-title h3 { font-size: clamp(20px, 5vw, 30px); }

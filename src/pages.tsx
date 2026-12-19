@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowRight, ChevronDown, Expand, MessageCircle, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, ChevronDown, Expand, MessageCircle, Minus, Plus, SlidersHorizontal } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import Markdown from 'react-markdown'
-import { collections, policies, products, settings } from './content'
+import { about, collections, contactPage, policies, products, settings } from './content'
+import { belongsToCollection } from './types'
 import { Overlay, Picture, ProductCard } from './components'
 import { useCart } from './cart'
 import { CartContents } from './cart-contents'
-import { fromPrice, money, normaliseNumber, sizeLabel, unitPrice } from './domain'
+import { areaInSquareFeet, fromPrice, money, normaliseNumber, PRICE_PER_SQ_FT, sizeLabel, unitPrice } from './domain'
 import type { Product, Size } from './types'
 
 function SectionHeading({ eyebrow, title, link, label }: { eyebrow?: string; title: string; link?: string; label?: string }) {
@@ -118,7 +119,7 @@ export function Shop() {
   const availabilityOptions = [...new Set(products.map(p => p.availability))]
   const filters = <div className="filter-fields">
     <label>Collection<select value={collection} onChange={e => set('collection', e.target.value)}><option value="">All collections</option>{collections.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>
-    <label>Shape<select value={shape} onChange={e => set('shape', e.target.value)}><option value="">All shapes</option><option value="round">Round</option><option value="rectangle">Rectangle</option><option value="runner">Runner</option></select></label>
+    <label>Shape<select value={shape} onChange={e => set('shape', e.target.value)}><option value="">All shapes</option><option value="round">Round</option><option value="rectangle">Rectangle</option><option value="oval">Oval</option><option value="runner">Runner</option><option value="irregular">Irregular</option></select></label>
     <label>Colour<select value={colour} onChange={e => set('colour', e.target.value)}><option value="">All colours</option>{colours.map(c => <option key={c}>{c}</option>)}</select></label>
     <label>Size<select value={size} onChange={e => set('size', e.target.value)}><option value="">All sizes</option>{sizes.map(s => <option key={s.id} value={s.id}>{sizeLabel(s)} · {s.shape}</option>)}</select></label>
     {materials.length > 0 && <label>Material<select value={material} onChange={e => set('material', e.target.value)}><option value="">All materials</option>{materials.map(m => <option key={m}>{m}</option>)}</select></label>}
@@ -144,8 +145,11 @@ export function Collections() {
 export function CollectionPage() {
   const { slug } = useParams(), collection = collections.find(c => c.slug === slug)
   if (!collection) return <NotFound />
+  const matching = products.filter(p => belongsToCollection(p, collection))
   return <main className="section inner-page"><Link className="back-link" to="/collections">← Collections</Link><p className="eyebrow">Collection</p><h1>{collection.name}</h1>
-    {collection.description && <p>{collection.description}</p>}<div className="product-grid">{products.filter(p => p.collection === slug).map(p => <ProductCard key={p.slug} product={p} />)}</div></main>
+    {collection.description && <p>{collection.description}</p>}
+    {matching.length ? <div className="product-grid">{matching.map(p => <ProductCard key={p.slug} product={p} />)}</div> :
+      <div className="empty-state"><h2>No rugs in this collection yet</h2><p>Explore the full catalogue in the meantime.</p><Link className="button outline" to="/shop">Browse all rugs</Link></div>}</main>
 }
 function RoomDiagram({ size }: { size: Size }) {
   const [unit, setUnit] = useState<'cm' | 'ft'>('cm')
@@ -153,8 +157,11 @@ function RoomDiagram({ size }: { size: Size }) {
   return <div className="room-diagram"><div className="diagram-heading"><h3>Size in the room</h3><button className="text-button" onClick={() => setUnit(unit === 'cm' ? 'ft' : 'cm')}>{unit === 'cm' ? 'Show ft' : 'Show cm'}</button></div>
     <svg viewBox="0 0 320 230" role="img" aria-label={`Illustrative room plan for ${sizeLabel(size)}`}>
       <rect x="16" y="14" width="288" height="200" fill="#e7dfd0" stroke="#857868" />
-      <rect x={(320 - width) / 2} y={(230 - height) / 2 + 8} width={width} height={height} rx={size.shape === 'round' ? Math.min(width, height) / 2 : 0} fill="#a6ad91" stroke="#657057"
-        style={{ x: (320 - width) / 2, y: (230 - height) / 2 + 8, width, height, rx: size.shape === 'round' ? Math.min(width, height) / 2 : 0, transition: 'all .3s ease' }} />
+      {size.shape === 'irregular' ? <path d="M.04 .3C.1 .05 .3 0 .48 .12S.9 .02 .98 .34 .82 .75 .66 .86 .3 1 .13 .77 .01 .48 .04 .3Z"
+        transform={'translate(' + (320 - width) / 2 + ' ' + ((230 - height) / 2 + 8) + ') scale(' + width + ' ' + height + ')'} fill="#a6ad91" stroke="#657057" vectorEffect="non-scaling-stroke" /> :
+        <rect x={(320 - width) / 2} y={(230 - height) / 2 + 8} width={width} height={height}
+          rx={size.shape === 'oval' ? width / 2 : size.shape === 'round' ? Math.min(width, height) / 2 : 0}
+          ry={size.shape === 'oval' ? height / 2 : undefined} fill="#a6ad91" stroke="#657057" />}
       <rect x="120" y="22" width="80" height="30" rx="5" fill="#f6f0e6" stroke="#857868" /><path d="M125 27 H195 M147 27 V47 M173 27 V47" stroke="#b5a994" fill="none" />
     </svg><p>{unit === 'cm' ? `${size.widthCm} × ${size.heightCm} cm` : `${(size.widthCm / 30.48).toFixed(1)} × ${(size.heightCm / 30.48).toFixed(1)} ft`} <span>· Illustrative room</span></p>
   </div>
@@ -174,10 +181,20 @@ function ProductDetail({ product }: { product: Product }) {
       <div className="thumbnails">{product.images.map((im, i) => <button className={i === imageIndex ? 'selected' : ''} key={im.src} onClick={() => setImageIndex(i)} aria-label={`View image ${i + 1}`} aria-pressed={i === imageIndex}><Picture image={im} /></button>)}</div>
       {product.video && <video controls playsInline preload="none" src={product.video} />}
     </div><div className="product-details"><p className="eyebrow">{collections.find(c => c.slug === product.collection)?.name}</p><h1>{product.name}</h1>
-      <p className="product-price">{price === undefined ? 'Price on request' : money(price)}</p><p>{product.description}</p>
+      <p className="product-price">{price === undefined ? 'Price on request' : money(price) + ' / rug'}</p><p>{product.description}</p>
       {product.images.some(i => i.isVisualisation) && <p className="muted">Images marked Visualisation show the design in a styled setting.</p>}
       <label className="field-label" htmlFor="size">Size</label><div className="select-wrap"><select id="size" value={sizeId} onChange={e => setSizeId(e.target.value)}>{product.sizes.map(s => <option key={s.id} value={s.id}>{sizeLabel(s)} · {s.widthCm} × {s.heightCm} cm</option>)}</select><ChevronDown size={18} /></div>
-      <label className="field-label" htmlFor="quantity">Quantity</label><input className="quantity-input" id="quantity" type="number" min="1" max="99" value={quantity} onChange={e => setQuantity(Math.max(1, Math.min(99, Number(e.target.value) || 1)))} />
+      <span className="field-label" id="quantity-label">Quantity</span>
+      <div className="quantity product-quantity" role="group" aria-labelledby="quantity-label">
+        <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus size={17} /></button>
+        <output aria-live="polite">{quantity}</output>
+        <button type="button" aria-label="Increase quantity" disabled={quantity >= 99} onClick={() => setQuantity(q => Math.min(99, q + 1))}><Plus size={17} /></button>
+      </div>
+      {size && price !== undefined && <div className="price-breakdown" aria-live="polite">
+        <p>{areaInSquareFeet(size)} sq ft × {money(PRICE_PER_SQ_FT)} per sq ft</p>
+        {size.shape === 'irregular' && !size.areaSqFt && <p className="muted">Estimated using the enclosing rectangle.</p>}
+        <div><span>Total for {quantity} {quantity === 1 ? 'rug' : 'rugs'}</span><strong>{money(price * quantity)}</strong></div>
+      </div>}
       <button className="button dark add-button" disabled={!size || unavailable} onClick={() => size && cart.add(product.slug, size.id, quantity)}> {unavailable ? 'Unavailable' : 'Add to cart'} <ArrowRight size={18} /></button>
       {number && <a className="button outline add-button" target="_blank" rel="noreferrer" href={`https://wa.me/${number}?text=${encodeURIComponent(`Hello, I am interested in ${product.name}.`)}`}><MessageCircle size={18} /> Enquire on WhatsApp</a>}
       {size && <RoomDiagram size={size} />}
@@ -192,12 +209,29 @@ function CheckoutLink() {
   const valid = cart.lines.length > 0 && cart.lines.every(l => products.find(p => p.slug === l.product && !['out-of-stock', 'discontinued'].includes(p.availability) && p.sizes.some(s => s.id === l.size)))
   return valid ? <Link className="button dark" to="/checkout">Continue to checkout <ArrowRight size={17} /></Link> : null
 }
-export function About() { return <main className="section inner-page editorial-page"><p className="eyebrow">The Rug House</p><h1>Our story</h1><p>{settings.story}</p><Link className="under-link" to="/shop">Explore rugs <ArrowRight size={17} /></Link></main> }
+export function About() {
+  return <main className="inner-page about-page">
+    <section className="section about-hero"><div><p className="eyebrow">Our story</p><h1>{about.headline}</h1><p className="about-tagline">{about.tagline}</p>
+      <Link className="under-link" to="/shop">Explore rugs <ArrowRight size={17} /></Link></div>
+      {about.image && <Picture eager image={{ src: about.image, alt: 'Rug in a living space' }} />}</section>
+    <section className="section about-intro"><div className="policy-body"><Markdown>{about.introduction}</Markdown></div></section>
+    <section className="section about-highlights"><p className="eyebrow">Our commitments</p><h2>{about.highlightsTitle}</h2>
+      <div className="highlight-grid">{about.highlights.map(item => <div key={item.title}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></section>
+    <section className="section about-intro"><div><h2>{about.closingTitle}</h2><div className="policy-body"><Markdown>{about.closing}</Markdown></div>
+      <p className="about-tagline">{about.closingTagline}</p></div></section>
+  </main>
+}
 export function Contact() {
   const number = normaliseNumber(settings.whatsappNumber)
-  return <main className="section inner-page editorial-page"><p className="eyebrow">The Rug House</p><h1>Contact</h1><p>Ask us about rug sizes, availability and delivery.</p>
-    {number ? <a className="button dark" href={`https://wa.me/${number}`} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Contact on WhatsApp</a> : <p className="muted">WhatsApp contact details will be available here soon.</p>}
-    {settings.contactEmail && <p><a className="under-link" href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>}
+  return <main className="section inner-page contact-page"><p className="eyebrow">Contact</p><h1>{contactPage.headline}</h1><p className="about-tagline">{contactPage.tagline}</p>
+    <div className="contact-layout"><div className="policy-body"><Markdown>{contactPage.introduction}</Markdown>
+      <h2>Worldwide enquiries</h2><p>{contactPage.worldwide}</p></div>
+      <aside className="contact-details"><h2>Contact information</h2>
+        {number && <><p>Phone / WhatsApp</p><a className="contact-value" href={'tel:+' + number}>{settings.whatsappNumber}</a>
+          <a className="button dark" href={'https://wa.me/' + number} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Message on WhatsApp</a></>}
+        {settings.contactEmail && <><p>Email</p><a className="contact-value" href={'mailto:' + settings.contactEmail}>{settings.contactEmail}</a></>}
+      </aside>
+    </div>
   </main>
 }
 export function Policy() {

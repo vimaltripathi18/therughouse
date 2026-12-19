@@ -3,7 +3,7 @@ import { Minus, Plus, Trash2 } from 'lucide-react'
 import { Picture } from './components'
 import { useCart } from './cart'
 import { products } from './content'
-import { money, resolveLine, sizeLabel } from './domain'
+import { areaInSquareFeet, money, resolveLine, sizeLabel } from './domain'
 
 export function CartContents({ compact = false }: { compact?: boolean }) {
   const cart = useCart()
@@ -22,6 +22,7 @@ export function CartContents({ compact = false }: { compact?: boolean }) {
         </select>}
         {!line.available && <p className="notice">This item or size is unavailable. Choose another size or remove it.</p>}
         <div className="quantity"><button aria-label="Decrease quantity" disabled={line.quantity <= 1} onClick={() => cart.update(line.product, line.size, line.quantity - 1)}><Minus size={15} /></button><span>{line.quantity}</span><button aria-label="Increase quantity" disabled={line.quantity >= 99} onClick={() => cart.update(line.product, line.size, line.quantity + 1)}><Plus size={15} /></button></div>
+        {line.sizeData && <small>{areaInSquareFeet(line.sizeData)} sq ft per rug</small>}
         <span>{line.total === undefined ? 'Price on request' : money(line.total)}</span>
         <button className="text-button remove" onClick={() => cart.remove(line.product, line.size)}><Trash2 size={15} /> Remove</button>
       </div>

@@ -20,7 +20,6 @@ collections:
       - { label: Slug, name: slug, widget: string, hint: 'Stable URL name using lowercase letters and hyphens. Keep it unchanged after publishing.' }
       - { label: Collection, name: collection, widget: relation, collection: collections, search_fields: [name], value_field: slug, display_fields: [name] }
       - { label: Description, name: description, widget: text }
-      - { label: Base price in INR, name: price, widget: number, value_type: float, min: 0, required: false }
       - label: Images
         name: images
         widget: list
@@ -43,11 +42,9 @@ collections:
           - { label: Stable size ID, name: id, widget: string, hint: 'For example, rectangle-4x6. Keep this ID when editing the label.' }
           - { label: Width in cm, name: widthCm, widget: number, value_type: float, min: 1 }
           - { label: Length in cm, name: heightCm, widget: number, value_type: float, min: 1 }
-          - { label: Shape, name: shape, widget: select, options: [rectangle, round, runner] }
+          - { label: Shape, name: shape, widget: select, options: [rectangle, round, oval, runner, irregular] }
           - { label: Display label, name: label, widget: string, required: false }
-          - { label: Confirmed price in INR, name: price, widget: number, value_type: float, min: 0, required: false }
-          - { label: Workbook India value awaiting confirmation, name: draftIndia, widget: number, required: false }
-          - { label: Workbook international value awaiting confirmation, name: draftInternational, widget: number, required: false }
+          - { label: Measured area in sq ft, name: areaSqFt, widget: number, value_type: float, min: 0.01, required: false, hint: 'Optional. Useful for irregular shapes. Prices use ₹280 per square foot.' }
       - { label: Colours, name: colours, widget: list, required: false, field: { label: Colour, name: colour, widget: string } }
       - { label: Material, name: material, widget: string, required: false }
       - { label: Construction, name: construction, widget: string, required: false }
@@ -68,6 +65,7 @@ collections:
       - { label: Name, name: name, widget: string }
       - { label: Slug, name: slug, widget: string }
       - { label: Description, name: description, widget: text, required: false }
+      - { label: Match rug shape, name: shape, widget: select, required: false, options: [rectangle, round, oval, runner, irregular], hint: 'Rugs with a matching size shape also appear in this collection.' }
       - { label: Image, name: image, widget: image }
       - { label: Sort order, name: sortOrder, widget: number, value_type: int, default: 100 }
   - name: settings
@@ -102,6 +100,36 @@ collections:
             fields:
               - { label: Label, name: label, widget: string }
               - { label: URL, name: url, widget: string }
+      - name: about
+        label: Our story page
+        file: content/about.json
+        format: json
+        fields:
+          - { label: Headline, name: headline, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Hero image, name: image, widget: image, required: false }
+          - { label: Introduction, name: introduction, widget: markdown }
+          - { label: Highlights title, name: highlightsTitle, widget: string }
+          - label: Highlights
+            name: highlights
+            widget: list
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+          - { label: Closing title, name: closingTitle, widget: string }
+          - { label: Closing text, name: closing, widget: markdown }
+          - { label: Closing tagline, name: closingTagline, widget: string }
+      - name: contact
+        label: Contact page
+        file: content/contact.json
+        format: json
+        fields:
+          - { label: Headline, name: headline, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Introduction, name: introduction, widget: markdown }
+          - { label: Worldwide enquiries, name: worldwide, widget: text }
   - name: customer-stories
     label: Customer stories
     editor: { preview: false }

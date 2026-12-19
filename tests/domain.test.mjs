@@ -5,12 +5,12 @@ import { fromPrice, normaliseNumber, orderMessage, readCart, resolveLine, valida
 const product = {
   slug: 'test-rug', name: 'Test rug', collection: 'round-rugs', description: 'Test', images: [],
   availability: 'available', sortOrder: 1, price: 100,
-  sizes: [{ id: 'small', widthCm: 61, heightCm: 61, shape: 'round' }, { id: 'large', widthCm: 152, heightCm: 152, shape: 'round', price: 250 }]
+  sizes: [{ id: 'small', widthCm: 61, heightCm: 61, shape: 'round', areaSqFt: 1 }, { id: 'large', widthCm: 152, heightCm: 152, shape: 'round', areaSqFt: 2 }]
 }
 const address = { name: 'Asha & Co', phone: '+91 9876543210', address: '1 Main Street', city: 'Delhi', state: 'Delhi', postal: '110001', country: 'India', notes: 'Please call' }
-test('size overrides and base prices resolve consistently', () => {
-  assert.equal(fromPrice(product), 100)
-  assert.equal(resolveLine({ product: 'test-rug', size: 'large', quantity: 2 }, [product]).total, 500)
+test('area based prices resolve consistently', () => {
+  assert.equal(fromPrice(product), 280)
+  assert.equal(resolveLine({ product: 'test-rug', size: 'large', quantity: 2 }, [product]).total, 1120)
   assert.equal(resolveLine({ product: 'test-rug', size: 'removed', quantity: 1 }, [product]).available, false)
 })
 test('restored carts ignore stored prices and drop removed products', () => {
@@ -37,9 +37,9 @@ test('single and multiple item messages use resolved totals', () => {
   const lines = [{ product: 'test-rug', size: 'small', quantity: 1 }, { product: 'test-rug', size: 'large', quantity: 2 }]
   const message = orderMessage(address, lines, [product])
   assert.match(message, /2\. Test rug/)
-  assert.match(message, /Subtotal: ₹600/)
+  assert.match(message, /Subtotal: ₹1,400/)
   assert.match(message, /Country: India/)
-  assert.match(orderMessage(address, lines.slice(0, 1), [product]), /Subtotal: ₹100/)
+  assert.match(orderMessage(address, lines.slice(0, 1), [product]), /Subtotal: ₹280/)
 })
 test('India PIN and required delivery fields are validated', () => {
   assert.deepEqual(validateAddress(address), {})

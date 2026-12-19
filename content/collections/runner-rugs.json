@@ -1,0 +1,8 @@
+{
+  "slug": "runner-rugs",
+  "name": "Runner Rugs",
+  "shape": "runner",
+  "description": "Explore long, narrow rugs for hallways and other spaces.",
+  "image": "/shapes/runner.svg",
+  "sortOrder": 4
+}

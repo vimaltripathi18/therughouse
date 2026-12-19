@@ -1,4 +1,4 @@
-import { collections, policies, products, settings } from './content'
+import { about, contactPage, collections, policies, products, settings } from './content'
 import { fromPrice } from './domain'
 
 export function metadata(path: string) {
@@ -9,8 +9,9 @@ export function metadata(path: string) {
   const names: Record<string, string> = { '/': 'Rugs with a point of view', '/shop': 'Shop rugs', '/collections': 'Collections', '/cart': 'Your cart', '/checkout': 'Checkout', '/about': 'Our story', '/contact': 'Contact' }
   const name = product?.name || collection?.name || policy?.title || names[clean] || 'Page not found'
   const hero = products.find(p => p.slug === settings.heroProduct)
-  return { title: `${name} | The Rug House`, description: product?.description || collection?.description || `Explore ${name.toLowerCase()} at The Rug House. Browse rugs and enquire about sizes and delivery.`,
-    image: product?.images[0]?.src || collection?.image || hero?.images[1]?.src || hero?.images[0]?.src || '',
+  const pageDescription = clean === '/about' ? about.tagline : clean === '/contact' ? contactPage.tagline : undefined
+  return { title: `${name} | The Rug House`, description: product?.description || collection?.description || pageDescription || `Explore ${name.toLowerCase()} at The Rug House. Browse rugs and enquire about sizes and delivery.`,
+    image: product?.images[0]?.src || (collection?.image.endsWith('.svg') ? undefined : collection?.image) || hero?.images[1]?.src || hero?.images[0]?.src || '',
     product: product ? { name: product.name, description: product.description, price: fromPrice(product), availability: product.availability } : undefined }
 }
 

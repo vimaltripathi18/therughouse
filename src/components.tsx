@@ -57,7 +57,7 @@ export function Header() {
     <header className="site-header">
       <Link className="wordmark" to="/" aria-label="The Rug House home">The Rug House<span className="wordmark-dot">.</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <NavLink to="/shop">Shop rugs</NavLink><NavLink to="/collections">Collections</NavLink><NavLink to="/about">Our story</NavLink>
+        <NavLink to="/shop">Shop rugs</NavLink><NavLink to="/collections">Collections</NavLink><NavLink to="/about">Our story</NavLink><NavLink to="/contact">Contact</NavLink>
       </nav>
       <div className="header-actions">
         <button className="icon-button" aria-label="Search rugs" onClick={() => setPanel('search')}><Search size={22} strokeWidth={1.6} /></button>

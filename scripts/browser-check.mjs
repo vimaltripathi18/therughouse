@@ -24,7 +24,7 @@ try {
     await page.locator('.product-card').first().click()
     const sizes = page.locator('#size')
     await sizes.selectOption({ index: 1 })
-    await page.locator('#quantity').fill('2')
+    await page.getByRole('button', { name: 'Increase quantity' }).click()
     await page.getByRole('button', { name: 'Add to cart' }).click()
     await page.getByRole('link', { name: 'View cart' }).click()
     await page.reload({ waitUntil: 'networkidle' })

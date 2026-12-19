@@ -1,4 +1,4 @@
-export type Shape = 'rectangle' | 'round' | 'runner'
+export type Shape = 'rectangle' | 'round' | 'oval' | 'runner' | 'irregular'
 export type Size = {
   id: string
   widthCm: number
@@ -6,6 +6,7 @@ export type Size = {
   shape: Shape
   label?: string
   price?: number
+  areaSqFt?: number
   draftIndia?: number
   draftInternational?: number
 }
@@ -28,7 +29,18 @@ export type Product = {
   bestseller?: boolean
   sortOrder: number
 }
-export type Collection = { slug: string; name: string; description?: string; image: string; sortOrder: number }
+export type Collection = { slug: string; name: string; description?: string; image: string; sortOrder: number; shape?: Shape }
+export const belongsToCollection = (product: Product, collection: Collection) =>
+  product.collection === collection.slug || (!!collection.shape && product.sizes.some(size => size.shape === collection.shape))
+export type AboutContent = {
+  headline: string
+  tagline: string
+  introduction: string
+  highlights: { title: string; description: string }[]
+  closing: string
+  image: string
+}
+export type ContactContent = { headline: string; tagline: string; introduction: string; worldwide: string }
 export type Settings = {
   announcement: string
   whatsappNumber: string

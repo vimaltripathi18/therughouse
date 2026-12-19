@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs><pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 3h14M0 10h14" stroke="#a9977e" stroke-width="1" opacity=".48"/></pattern></defs>
+  <path fill="#e5ddce" d="M0 0h800v460H0z"/>
+  <path id="shape" d="M166 167c46-75 120-92 203-68 81 23 110-9 178 9 89 23 107 83 87 144-17 51-78 56-127 77-73 32-122 34-185 5-49-23-104-18-143-57-30-30-35-75-13-110z" fill="#c6b69e" stroke="#8b7a65" stroke-width="2"/>
+  <use href="#shape" fill="url(#weave)" stroke="none"/>
+</svg>

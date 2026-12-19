@@ -1,10 +1,18 @@
 import type { CartLine, Product, Size } from './types'
 
 export const sizeLabel = (size: Size) => size.label || `${size.widthCm} × ${size.heightCm} cm`
-export const unitPrice = (size: Size, product?: Product) => {
-  const price = size.price ?? product?.price
-  return typeof price === 'number' && Number.isFinite(price) && price >= 0 ? price : undefined
+export const PRICE_PER_SQ_FT = 280
+export function areaInSquareFeet(size: Size) {
+  if (typeof size.areaSqFt === 'number' && Number.isFinite(size.areaSqFt) && size.areaSqFt > 0) return Math.round(size.areaSqFt * 100) / 100
+  // Labels in the supplied catalogue use nominal feet. The centimetre values
+  // are rounded, so prefer the feet label when it is explicitly present.
+  const feet = size.label?.match(/^\s*(\d+(?:\.\d+)?)\s*['′]\s*[×x]\s*(\d+(?:\.\d+)?)\s*['′]\s*$/i)
+  const width = feet ? Number(feet[1]) : size.widthCm / 30.48
+  const height = feet ? Number(feet[2]) : size.heightCm / 30.48
+  const area = width * height * (size.shape === 'round' || size.shape === 'oval' ? Math.PI / 4 : 1)
+  return Math.round(area * 100) / 100
 }
+export const unitPrice = (size: Size, _product?: Product) => Math.round(areaInSquareFeet(size) * PRICE_PER_SQ_FT * 100) / 100
 export const money = (price: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(price)
 export function fromPrice(product: Product) {
   const prices = product.sizes.map(size => unitPrice(size, product)).filter((p): p is number => p !== undefined)
@@ -50,7 +58,13 @@ export function orderMessage(address: Address, cart: CartLine[], products: Produ
   const total = lines.every(l => l.total !== undefined) ? lines.reduce((sum, l) => sum + (l.total || 0), 0) : undefined
   return [
     'Hello The Rug House, I would like to enquire about this order.', '',
-    ...lines.map((line, index) => `${index + 1}. ${line.productData?.name || line.product}\nSize: ${line.sizeData ? sizeLabel(line.sizeData) : 'Unavailable'}\nQuantity: ${line.quantity}\nPrice: ${line.total === undefined ? 'Please quote' : money(line.total)}`),
+    ...lines.map((line, index) => [
+      (index + 1) + '. ' + (line.productData?.name || line.product),
+      'Size: ' + (line.sizeData ? sizeLabel(line.sizeData) : 'Unavailable'),
+      ...(line.sizeData ? ['Area per rug: ' + areaInSquareFeet(line.sizeData) + ' sq ft at ' + money(PRICE_PER_SQ_FT) + '/sq ft'] : []),
+      'Quantity: ' + line.quantity,
+      'Price: ' + (line.total === undefined ? 'Please quote' : money(line.total))
+    ].join('\n')),
     '', `Subtotal: ${total === undefined ? 'Please quote' : money(total)}`, '',
     `Name: ${address.name}`, `Phone: ${address.phone}`, `Address: ${address.address}`,
     `City: ${address.city}`, `State / province: ${address.state}`, `Postal code: ${address.postal}`, `Country: ${address.country}`,
